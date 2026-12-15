@@ -24,7 +24,7 @@ class HsfzTransport extends TcpTransportBase {
     super.port = 6801,
     this.testerAddress = 0xF4,
     super.connectTimeout = const Duration(seconds: 5),
-    super.ackTimeout = const Duration(seconds: 2),
+    super.ackTimeout = const Duration(seconds: 5),
   });
 
   static const int ctrlDiag = 0x0001;
@@ -36,6 +36,9 @@ class HsfzTransport extends TcpTransportBase {
   static const int ctrlNack = 0x00FF;
 
   static const int maxPayload = 0x10000;
+
+  /// Longest acknowledge frame a gateway sends (EdInterfaceEnet.MaxAckLength).
+  static const int maxAckLength = 13;
 
   @override
   final int testerAddress;
@@ -83,6 +86,25 @@ class HsfzTransport extends TcpTransportBase {
     return b.toBytes();
   }
 
+  /// The gateway echoes the request (possibly truncated to [maxAckLength]
+  /// bytes) with control word 0x0002. Like EdiabasLib, everything after the
+  /// control word must match the request.
+  void _checkAck(Uint8List ack) {
+    final sent = pendingFrame;
+    if (sent == null) return;
+    if (ack.length < 6 || ack.length > sent.length || ack.length > maxAckLength) {
+      completeAck(TransportException('HSFZ ack frame invalid'));
+      return;
+    }
+    for (var i = 6; i < ack.length; i++) {
+      if (ack[i] != sent[i]) {
+        completeAck(TransportException('HSFZ ack data does not match request'));
+        return;
+      }
+    }
+    completeAck();
+  }
+
   @override
   void handleFrame(Uint8List frame) {
     final ctrl = Hex.u16(frame, 4);
@@ -98,7 +120,13 @@ class HsfzTransport extends TcpTransportBase {
           payload: Uint8List.sublistView(frame, 8),
         ));
       case ctrlAck:
-        completeAck();
+        _checkAck(frame);
+      case ctrlNack:
+        if (resendPending('resend after NACK')) {
+          logger.info('TCP', 'HSFZ NACK received, resending');
+        } else {
+          completeAck(TransportException('HSFZ gateway: nack'));
+        }
       case ctrlAliveCheck:
         final resp = Uint8List.fromList(
             [0, 0, 0, 2, 0, ctrlAliveCheckResponse, 0, testerAddress & 0xFF]);

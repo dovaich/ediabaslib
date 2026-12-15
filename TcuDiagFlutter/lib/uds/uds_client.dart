@@ -18,8 +18,8 @@ class UdsClient {
     required this.transport,
     required this.logger,
     required this.targetAddress,
-    this.p2 = const Duration(milliseconds: 1500),
-    this.p2Star = const Duration(seconds: 10),
+    this.p2 = const Duration(milliseconds: 2200),
+    this.p2Star = const Duration(milliseconds: 6000),
     this.testerPresentInterval = const Duration(seconds: 2),
   }) {
     _frameSub = transport.frames.listen(_onFrame);

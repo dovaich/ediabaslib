@@ -67,7 +67,10 @@ class TcuSimulator {
         final uds = frame.sublist(8);
         _log('HSFZ RX ${hex(frame)}');
         // ack: echo header with control 0x0002
-        final ack = [...frame.sublist(0, 4), 0x00, 0x02, ...frame.sublist(6)];
+        // Real gateways echo at most 13 bytes (EdInterfaceEnet.MaxAckLength).
+        final ackLen = frame.length < 13 ? frame.length : 13;
+        final ackBody = frame.sublist(6, ackLen);
+        final ack = [..._be32(ackBody.length), 0x00, 0x02, ...ackBody];
         s.add(ack);
         if (tgt != tcuAddress) continue;
         await for (final rsp in ecu.handle(uds)) {

@@ -27,8 +27,8 @@ class ConnectionSettings {
     this.doipTesterAddress = 0x0EF3,
     this.doipProtocolVersion = 0x02,
     this.connectTimeoutMs = 5000,
-    this.p2Ms = 1500,
-    this.p2StarMs = 10000,
+    this.p2Ms = 2200,
+    this.p2StarMs = 6000,
     this.testerPresentMs = 2000,
     this.pollIntervalMs = 1000,
   });

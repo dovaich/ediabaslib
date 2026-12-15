@@ -90,6 +90,21 @@ abstract class TcpTransportBase extends DiagTransport {
 
   Completer<void>? _ackCompleter;
   Future<void> _sendChain = Future.value();
+  Uint8List? _lastSent;
+  int _resends = 0;
+
+  /// The frame awaiting a gateway acknowledge (null when none is pending).
+  Uint8List? get pendingFrame => _ackCompleter == null ? null : _lastSent;
+
+  /// Re-sends the pending frame once (HSFZ NACK handling, as EdiabasLib's
+  /// SendEnetData does). Returns false if the single resend was used up.
+  bool resendPending(String note) {
+    final f = pendingFrame;
+    if (f == null || _resends >= 1) return false;
+    _resends++;
+    writeRaw(f, note);
+    return true;
+  }
 
   @override
   TransportState get state => _state;
@@ -242,6 +257,8 @@ abstract class TcpTransportBase extends DiagTransport {
       if (_socket == null) throw TransportException('Not connected');
       final completer = Completer<void>();
       _ackCompleter = completer;
+      _lastSent = bytes;
+      _resends = 0;
       writeRaw(bytes, note);
       try {
         await completer.future.timeout(ackTimeout);
