@@ -764,6 +764,37 @@
             return list.ToArray();
         }
 
+        // The app helper class for resolving SGBD files differs between app versions,
+        // so it is located by reflection with a fallback to the plain EDIABAS call.
+        private static void ResolveSgbd(EdiabasNet ediabas, string sgbd)
+        {
+            string[] typeNames = { "BmwDeepObd.EdiabasUtils", "BmwDeepObd.ActivityCommon", "BmwDeepObd.EdiabasThread" };
+            System.Reflection.Assembly assembly = typeof(ActivityMain).Assembly;
+            foreach (string typeName in typeNames)
+            {
+                Type type = assembly.GetType(typeName);
+                if (type == null)
+                {
+                    continue;
+                }
+                System.Reflection.MethodInfo methodInfo = type.GetMethod("ResolveSgbdFile", new[] { typeof(EdiabasNet), typeof(string) });
+                if (methodInfo == null || !methodInfo.IsStatic)
+                {
+                    continue;
+                }
+                try
+                {
+                    methodInfo.Invoke(null, new object[] { ediabas, sgbd });
+                }
+                catch (System.Reflection.TargetInvocationException ex)
+                {
+                    throw ex.InnerException ?? ex;
+                }
+                return;
+            }
+            ediabas.ResolveSgbdFile(sgbd);
+        }
+
         private static List<Dictionary<string, EdiabasNet.ResultData>> RunJob(EdiabasNet ediabas, string job, string args)
         {
             ediabas.ArgString = args ?? string.Empty;
@@ -1040,7 +1071,7 @@
             string filterTrim = (filter ?? string.Empty).Trim();
             if (!string.IsNullOrEmpty(path) && System.IO.Directory.Exists(path))
             {
-                foreach (string file in System.IO.Directory.GetFiles(path))
+                foreach (string file in System.IO.Directory.GetFiles(path, "*.*", System.IO.SearchOption.TopDirectoryOnly))
                 {
                     string ext = System.IO.Path.GetExtension(file).ToLowerInvariant();
                     if (ext != ".prg" && ext != ".grp")
@@ -1092,7 +1123,7 @@
                 funcListVersion++;
             }
 
-            EdiabasUtils.ResolveSgbdFile(ediabas, sgbd);
+            ResolveSgbd(ediabas, sgbd);
             string variant = ediabas.SgbdFileName;
             AddOut("SGBD", sgbd);
             AddOut("Variant", variant);
