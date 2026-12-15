@@ -1,0 +1,1428 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Workshop tool page for Deep OBD (BMW, all series).
+  Select any ECU file, search jobs and SG_FUNKTIONEN entries by keyword
+  (EWS / immobilizer, adaptations, resets, coding, programming info),
+  show job documentation, execute jobs with confirmation for write jobs,
+  read/clear errors, copy results and keep a log file of every operation.
+-->
+<fragment xmlns="http://www.holeschak.de/BmwDeepObd"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.holeschak.de/BmwDeepObd ../BmwDeepObd.xsd">
+  <page name="tab_workshop" fontsize="small">
+    <strings>
+      <string name="tab_workshop">Workshop</string>
+      <string name="hint_file_filter">ECU file filter (e.g. gszf, g_egs, fem, bdc, dme)</string>
+      <string name="button_files">Files</string>
+      <string name="button_load">Load ECU</string>
+      <string name="hint_keyword">Keywords (separate with |)</string>
+      <string name="button_search">Search</string>
+      <string name="hint_args">Job arguments (separate with ;)</string>
+      <string name="button_info">Info</string>
+      <string name="button_execute">Execute</string>
+      <string name="button_read_errors">Read errors</string>
+      <string name="button_clear_errors">Clear errors</string>
+      <string name="button_copy">Copy</string>
+      <string name="check_log">Save log</string>
+      <string name="preset_custom">Custom search</string>
+      <string name="preset_ews">EWS / immobilizer / ISN</string>
+      <string name="preset_adapt">Adaptations</string>
+      <string name="preset_reset">Reset / delete</string>
+      <string name="preset_coding">Coding / VIN / vehicle order</string>
+      <string name="preset_prog">Programming info (SVK / FSC / flash)</string>
+      <string name="preset_all">All jobs</string>
+      <string name="status_ready">Ready</string>
+      <string name="status_busy">Busy, please wait…</string>
+      <string name="status_no_ecu">No ECU loaded: select a file and press Load ECU</string>
+      <string name="status_files">ECU files found</string>
+      <string name="status_loaded">ECU loaded</string>
+      <string name="status_found">Functions found</string>
+      <string name="status_done">Job finished</string>
+      <string name="status_error">Error</string>
+      <string name="confirm_title">Confirm write job</string>
+      <string name="confirm_message">This job may change the ECU state or memory. Check before executing:\n• Ignition on, engine off, gear in P\n• Battery charger connected (at least 60 A for programming)\n• Do not interrupt the connection\n\nExecute now?</string>
+      <string name="button_yes">Execute</string>
+      <string name="button_no">Cancel</string>
+      <string name="copy_done">Results copied</string>
+      <string name="log_file">Log file</string>
+    </strings>
+    <strings lang="de">
+      <string name="tab_workshop">Werkstatt</string>
+      <string name="hint_file_filter">SG-Datei Filter (z.B. gszf, g_egs, fem, bdc, dme)</string>
+      <string name="button_files">Dateien</string>
+      <string name="button_load">SG laden</string>
+      <string name="hint_keyword">Suchwörter (mit | trennen)</string>
+      <string name="button_search">Suchen</string>
+      <string name="hint_args">Job Argumente (mit ; trennen)</string>
+      <string name="button_info">Info</string>
+      <string name="button_execute">Ausführen</string>
+      <string name="button_read_errors">Fehler lesen</string>
+      <string name="button_clear_errors">Fehler löschen</string>
+      <string name="button_copy">Kopieren</string>
+      <string name="check_log">Log speichern</string>
+      <string name="preset_custom">Eigene Suche</string>
+      <string name="preset_ews">EWS / Wegfahrsperre / ISN</string>
+      <string name="preset_adapt">Adaptionen</string>
+      <string name="preset_reset">Reset / Löschen</string>
+      <string name="preset_coding">Codierung / FGNR / FA</string>
+      <string name="preset_prog">Programmierinfo (SVK / FSC / Flash)</string>
+      <string name="preset_all">Alle Jobs</string>
+      <string name="status_ready">Bereit</string>
+      <string name="status_busy">Beschäftigt, bitte warten…</string>
+      <string name="status_no_ecu">Kein SG geladen: Datei wählen und SG laden drücken</string>
+      <string name="status_files">SG-Dateien gefunden</string>
+      <string name="status_loaded">SG geladen</string>
+      <string name="status_found">Funktionen gefunden</string>
+      <string name="status_done">Job beendet</string>
+      <string name="status_error">Fehler</string>
+      <string name="confirm_title">Schreibjob bestätigen</string>
+      <string name="confirm_message">Dieser Job kann den SG-Zustand oder Speicher ändern. Vor dem Ausführen prüfen:\n• Zündung an, Motor aus, Wählhebel in P\n• Ladegerät angeschlossen (mindestens 60 A beim Programmieren)\n• Verbindung nicht unterbrechen\n\nJetzt ausführen?</string>
+      <string name="button_yes">Ausführen</string>
+      <string name="button_no">Abbrechen</string>
+      <string name="copy_done">Ergebnisse kopiert</string>
+      <string name="log_file">Log-Datei</string>
+    </strings>
+    <strings lang="ar">
+      <string name="tab_workshop">الورشة</string>
+      <string name="hint_file_filter">فلتر ملف الوحدة (مثلاً gszf أو g_egs أو fem أو bdc أو dme)</string>
+      <string name="button_files">الملفات</string>
+      <string name="button_load">تحميل الوحدة</string>
+      <string name="hint_keyword">كلمات البحث (افصل بـ |)</string>
+      <string name="button_search">بحث</string>
+      <string name="hint_args">arguments الجوب (افصل بـ ;)</string>
+      <string name="button_info">معلومات</string>
+      <string name="button_execute">تنفيذ</string>
+      <string name="button_read_errors">قراءة الأعطال</string>
+      <string name="button_clear_errors">مسح الأعطال</string>
+      <string name="button_copy">نسخ</string>
+      <string name="check_log">حفظ لوج</string>
+      <string name="preset_custom">بحث مخصص</string>
+      <string name="preset_ews">EWS / إيموبلايزر / ISN</string>
+      <string name="preset_adapt">Adaptations</string>
+      <string name="preset_reset">Reset / مسح</string>
+      <string name="preset_coding">كودينج / VIN / FA</string>
+      <string name="preset_prog">معلومات برمجة (SVK / FSC / Flash)</string>
+      <string name="preset_all">كل الجوبات</string>
+      <string name="status_ready">جاهز</string>
+      <string name="status_busy">شغال، استنى…</string>
+      <string name="status_no_ecu">مفيش وحدة متحملة: اختار ملف واضغط تحميل الوحدة</string>
+      <string name="status_files">ملفات الوحدات اللي لقيتها</string>
+      <string name="status_loaded">الوحدة اتحملت</string>
+      <string name="status_found">الوظايف اللي لقيتها</string>
+      <string name="status_done">الجوب خلص</string>
+      <string name="status_error">خطأ</string>
+      <string name="confirm_title">تأكيد جوب كتابة</string>
+      <string name="confirm_message">الجوب ده ممكن يغيّر حالة الوحدة أو ذاكرتها. اتأكد قبل التنفيذ:\n• الكونتاكت شغال والموتور طافي والفتيس على P\n• شاحن بطارية متركب (60 أمبير على الأقل في البرمجة)\n• متقطعش الاتصال\n\nأنفذ دلوقتي؟</string>
+      <string name="button_yes">نفّذ</string>
+      <string name="button_no">إلغاء</string>
+      <string name="copy_done">النتايج اتنسخت</string>
+      <string name="log_file">ملف اللوج</string>
+    </strings>
+    <code show_warnings="false">
+      <![CDATA[
+    class PageClass
+    {
+        private class FuncEntry
+        {
+            public string Title;
+            public string Job;
+            public string Args;
+            public string Info;
+            public string ArgTable;
+            public string ResTable;
+        }
+
+        private const int ReqNone = 0;
+        private const int ReqListFiles = 1;
+        private const int ReqLoad = 2;
+        private const int ReqSearch = 3;
+        private const int ReqInfo = 4;
+        private const int ReqExecute = 5;
+        private const int ReqReadErrors = 6;
+        private const int ReqClearErrors = 7;
+
+        private const int MaxOutLines = 400;
+        private const int MaxFuncEntries = 1500;
+
+        private static readonly string[] PresetIds =
+        {
+            "preset_ews", "preset_adapt", "preset_reset", "preset_coding", "preset_prog", "preset_all", "preset_custom"
+        };
+
+        private static readonly string[] PresetKeywords =
+        {
+            "EWS|ISN|DIEBSTAHL|WEGFAHR|IMMOBIL|SECRET|SK_",
+            "ADAPT|ANLERN|LERNWERT|EINLERN",
+            "RESET|LOESCH|RUECKSETZ|ZURUECKSETZ|CLEAR",
+            "CODIER|CODING|CPS|CAF|FGNR|FG_NR|VIN|FA_|ZCS|VO_",
+            "SVK|FSC|FLASH|PROG|SWT|SWE|HWEL|BTLD|SWFL|PRUEFSTEMPEL",
+            "",
+            ""
+        };
+
+        private readonly object lockObj = new object();
+
+        // requests from the UI thread
+        private int request = ReqNone;
+        private string reqFileFilter = string.Empty;
+        private string reqSgbd = string.Empty;
+        private string reqKeywords = string.Empty;
+        private FuncEntry reqEntry;
+        private string reqArgs = string.Empty;
+
+        // state shared with the UI thread
+        private bool busy;
+        private string statusText = string.Empty;
+        private string loadedSgbd = string.Empty;
+        private string loadedVariant = string.Empty;
+        private List<string> fileList = new List<string>();
+        private int fileListVersion;
+        private List<FuncEntry> funcList = new List<FuncEntry>();
+        private int funcListVersion;
+        private List<string[]> outLines = new List<string[]>();
+        private bool saveLog = true;
+        private string logDir = string.Empty;
+
+        // UI
+        private ActivityMain activity;
+        private JobReader.PageInfo pageInfoUi;
+        private EditText editFileFilter;
+        private Button buttonFiles;
+        private Spinner spinnerFiles;
+        private Button buttonLoad;
+        private Spinner spinnerPreset;
+        private EditText editKeywords;
+        private Button buttonSearch;
+        private Spinner spinnerFunc;
+        private EditText editArgs;
+        private Button buttonInfo;
+        private Button buttonExecute;
+        private Button buttonReadErrors;
+        private Button buttonClearErrors;
+        private Button buttonCopy;
+        private CheckBox checkLog;
+        private TextView textStatus;
+        private int fileListShown = -1;
+        private int funcListShown = -1;
+        private List<string> fileListUi = new List<string>();
+        private List<FuncEntry> funcListUi = new List<FuncEntry>();
+
+        private string S(string name)
+        {
+            if (pageInfoUi == null)
+            {
+                return name;
+            }
+            string text = ActivityMain.GetPageString(pageInfoUi, name);
+            return string.IsNullOrEmpty(text) ? name : text;
+        }
+
+        // ---------------------------------------------------------------- layout
+
+        public void CreateLayout(ActivityMain activity, JobReader.PageInfo pageInfo, LinearLayout pageLayout)
+        {
+            this.activity = activity;
+            pageInfoUi = pageInfo;
+            fileListShown = -1;
+            funcListShown = -1;
+
+            try
+            {
+                Java.IO.File extDir = activity.GetExternalFilesDir(null);
+                if (extDir != null)
+                {
+                    logDir = System.IO.Path.Combine(extDir.AbsolutePath, "WorkshopLog");
+                }
+            }
+            catch (Exception)
+            {
+                logDir = string.Empty;
+            }
+
+            LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent);
+            wide.Weight = 3;
+            LinearLayout.LayoutParams narrow = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent);
+            narrow.Weight = 1;
+            LinearLayout.LayoutParams equal = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent);
+            equal.Weight = 1;
+            LinearLayout.LayoutParams full = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
+
+            LinearLayout controls = new LinearLayout(activity);
+            controls.Orientation = Orientation.Vertical;
+
+            // row 1: file filter
+            LinearLayout row1 = NewRow();
+            editFileFilter = new EditText(activity);
+            editFileFilter.Hint = S("hint_file_filter");
+            editFileFilter.SetSingleLine(true);
+            editFileFilter.Text = "gszf";
+            row1.AddView(editFileFilter, wide);
+            buttonFiles = NewButton("button_files");
+            buttonFiles.Click += delegate
+            {
+                lock (lockObj)
+                {
+                    reqFileFilter = editFileFilter.Text ?? string.Empty;
+                }
+                PostRequest(ReqListFiles);
+            };
+            row1.AddView(buttonFiles, narrow);
+            controls.AddView(row1, full);
+
+            // row 2: file selection
+            LinearLayout row2 = NewRow();
+            spinnerFiles = new Spinner(activity);
+            row2.AddView(spinnerFiles, wide);
+            buttonLoad = NewButton("button_load");
+            buttonLoad.Click += delegate
+            {
+                int pos = spinnerFiles.SelectedItemPosition;
+                string sgbd = string.Empty;
+                if (pos >= 0 && pos < fileListUi.Count)
+                {
+                    sgbd = fileListUi[pos];
+                }
+                else
+                {
+                    sgbd = (editFileFilter.Text ?? string.Empty).Trim();
+                }
+                if (string.IsNullOrEmpty(sgbd))
+                {
+                    return;
+                }
+                lock (lockObj)
+                {
+                    reqSgbd = sgbd;
+                    reqKeywords = CurrentKeywords();
+                }
+                PostRequest(ReqLoad);
+            };
+            row2.AddView(buttonLoad, narrow);
+            controls.AddView(row2, full);
+
+            // row 3: preset + keywords
+            LinearLayout row3 = NewRow();
+            spinnerPreset = new Spinner(activity);
+            List<string> presetNames = new List<string>();
+            foreach (string id in PresetIds)
+            {
+                presetNames.Add(S(id));
+            }
+            ArrayAdapter<string> presetAdapter = new ArrayAdapter<string>(activity, Android.Resource.Layout.SimpleSpinnerItem, presetNames);
+            presetAdapter.SetDropDownViewResource(Android.Resource.Layout.SimpleSpinnerDropDownItem);
+            spinnerPreset.Adapter = presetAdapter;
+            spinnerPreset.ItemSelected += (sender, e) =>
+            {
+                int pos = e.Position;
+                if (pos >= 0 && pos < PresetKeywords.Length && PresetIds[pos] != "preset_custom")
+                {
+                    editKeywords.Text = PresetKeywords[pos];
+                }
+            };
+            row3.AddView(spinnerPreset, equal);
+            editKeywords = new EditText(activity);
+            editKeywords.Hint = S("hint_keyword");
+            editKeywords.SetSingleLine(true);
+            editKeywords.Text = PresetKeywords[0];
+            row3.AddView(editKeywords, equal);
+            buttonSearch = NewButton("button_search");
+            buttonSearch.Click += delegate
+            {
+                lock (lockObj)
+                {
+                    reqKeywords = CurrentKeywords();
+                }
+                PostRequest(ReqSearch);
+            };
+            row3.AddView(buttonSearch, LayoutWrap());
+            controls.AddView(row3, full);
+
+            // row 4: function selection
+            spinnerFunc = new Spinner(activity);
+            spinnerFunc.ItemSelected += (sender, e) =>
+            {
+                int pos = e.Position;
+                if (pos >= 0 && pos < funcListUi.Count)
+                {
+                    editArgs.Text = funcListUi[pos].Args ?? string.Empty;
+                }
+            };
+            controls.AddView(spinnerFunc, full);
+
+            // row 5: arguments
+            editArgs = new EditText(activity);
+            editArgs.Hint = S("hint_args");
+            editArgs.SetSingleLine(true);
+            controls.AddView(editArgs, full);
+
+            // row 6: actions
+            LinearLayout row6 = NewRow();
+            buttonInfo = NewButton("button_info");
+            buttonInfo.Click += delegate
+            {
+                FuncEntry entry = SelectedEntry();
+                if (entry == null)
+                {
+                    return;
+                }
+                lock (lockObj)
+                {
+                    reqEntry = entry;
+                }
+                PostRequest(ReqInfo);
+            };
+            row6.AddView(buttonInfo, equal);
+            buttonExecute = NewButton("button_execute");
+            buttonExecute.Click += delegate
+            {
+                FuncEntry entry = SelectedEntry();
+                if (entry == null)
+                {
+                    return;
+                }
+                string args = editArgs.Text ?? string.Empty;
+                if (IsReadOnlyJob(entry.Job, args))
+                {
+                    StartExecute(entry, args);
+                }
+                else
+                {
+                    Confirm(entry.Job + "\n" + args, delegate { StartExecute(entry, args); });
+                }
+            };
+            row6.AddView(buttonExecute, equal);
+            controls.AddView(row6, full);
+
+            // row 7: errors, copy, log
+            LinearLayout row7 = NewRow();
+            buttonReadErrors = NewButton("button_read_errors");
+            buttonReadErrors.Click += delegate
+            {
+                PostRequest(ReqReadErrors);
+            };
+            row7.AddView(buttonReadErrors, equal);
+            buttonClearErrors = NewButton("button_clear_errors");
+            buttonClearErrors.Click += delegate
+            {
+                Confirm("FS_LOESCHEN", delegate { PostRequest(ReqClearErrors); });
+            };
+            row7.AddView(buttonClearErrors, equal);
+            buttonCopy = NewButton("button_copy");
+            buttonCopy.Click += delegate
+            {
+                CopyResults();
+            };
+            row7.AddView(buttonCopy, equal);
+            checkLog = new CheckBox(activity);
+            checkLog.Text = S("check_log");
+            checkLog.Checked = saveLog;
+            checkLog.CheckedChange += (sender, e) =>
+            {
+                lock (lockObj)
+                {
+                    saveLog = e.IsChecked;
+                }
+            };
+            row7.AddView(checkLog, equal);
+            controls.AddView(row7, full);
+
+            textStatus = new TextView(activity);
+            textStatus.Text = S("status_no_ecu");
+            controls.AddView(textStatus, full);
+
+            pageLayout.AddView(controls, full);
+            UpdateLayout(pageInfo, false, false);
+        }
+
+        public void DestroyLayout(JobReader.PageInfo pageInfo)
+        {
+            activity = null;
+            editFileFilter = null;
+            buttonFiles = null;
+            spinnerFiles = null;
+            buttonLoad = null;
+            spinnerPreset = null;
+            editKeywords = null;
+            buttonSearch = null;
+            spinnerFunc = null;
+            editArgs = null;
+            buttonInfo = null;
+            buttonExecute = null;
+            buttonReadErrors = null;
+            buttonClearErrors = null;
+            buttonCopy = null;
+            checkLog = null;
+            textStatus = null;
+            fileListShown = -1;
+            funcListShown = -1;
+        }
+
+        public void UpdateLayout(JobReader.PageInfo pageInfo, bool pageValid, bool threadActive)
+        {
+            if (activity == null || textStatus == null)
+            {
+                return;
+            }
+
+            bool isBusy;
+            bool ecuLoaded;
+            string status;
+            List<string> files = null;
+            List<FuncEntry> funcs = null;
+            lock (lockObj)
+            {
+                isBusy = busy || request != ReqNone;
+                ecuLoaded = !string.IsNullOrEmpty(loadedSgbd);
+                status = statusText;
+                if (fileListShown != fileListVersion)
+                {
+                    files = new List<string>(fileList);
+                    fileListShown = fileListVersion;
+                }
+                if (funcListShown != funcListVersion)
+                {
+                    funcs = new List<FuncEntry>(funcList);
+                    funcListShown = funcListVersion;
+                }
+            }
+
+            if (files != null)
+            {
+                fileListUi = files;
+                ArrayAdapter<string> adapter = new ArrayAdapter<string>(activity, Android.Resource.Layout.SimpleSpinnerItem, files);
+                adapter.SetDropDownViewResource(Android.Resource.Layout.SimpleSpinnerDropDownItem);
+                spinnerFiles.Adapter = adapter;
+            }
+
+            if (funcs != null)
+            {
+                funcListUi = funcs;
+                List<string> titles = new List<string>();
+                foreach (FuncEntry entry in funcs)
+                {
+                    titles.Add(entry.Title);
+                }
+                ArrayAdapter<string> adapter = new ArrayAdapter<string>(activity, Android.Resource.Layout.SimpleSpinnerItem, titles);
+                adapter.SetDropDownViewResource(Android.Resource.Layout.SimpleSpinnerDropDownItem);
+                spinnerFunc.Adapter = adapter;
+                if (funcs.Count > 0)
+                {
+                    editArgs.Text = funcs[0].Args ?? string.Empty;
+                }
+                else
+                {
+                    editArgs.Text = string.Empty;
+                }
+            }
+
+            bool connected = pageValid && threadActive;
+            bool idle = connected && !isBusy;
+            buttonFiles.Enabled = idle;
+            buttonLoad.Enabled = idle;
+            buttonSearch.Enabled = idle && ecuLoaded;
+            buttonInfo.Enabled = idle && ecuLoaded && funcListUi.Count > 0;
+            buttonExecute.Enabled = idle && ecuLoaded && funcListUi.Count > 0;
+            buttonReadErrors.Enabled = idle && ecuLoaded;
+            buttonClearErrors.Enabled = idle && ecuLoaded;
+
+            if (isBusy)
+            {
+                textStatus.Text = S("status_busy");
+            }
+            else if (!ecuLoaded)
+            {
+                textStatus.Text = string.IsNullOrEmpty(status) ? S("status_no_ecu") : status;
+            }
+            else
+            {
+                textStatus.Text = status;
+            }
+        }
+
+        public void UpdateResultList(JobReader.PageInfo pageInfo, MultiMap<string, EdiabasNet.ResultData> resultDict, List<TableResultItem> resultList)
+        {
+            lock (lockObj)
+            {
+                foreach (string[] line in outLines)
+                {
+                    resultList.Add(new TableResultItem(line[0], line[1]));
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- UI helpers
+
+        private LinearLayout NewRow()
+        {
+            LinearLayout row = new LinearLayout(activity);
+            row.Orientation = Orientation.Horizontal;
+            return row;
+        }
+
+        private Button NewButton(string textId)
+        {
+            Button button = new Button(activity);
+            button.Text = S(textId);
+            button.SetAllCaps(false);
+            return button;
+        }
+
+        private LinearLayout.LayoutParams LayoutWrap()
+        {
+            return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WrapContent, ViewGroup.LayoutParams.WrapContent);
+        }
+
+        private string CurrentKeywords()
+        {
+            return editKeywords != null ? (editKeywords.Text ?? string.Empty) : string.Empty;
+        }
+
+        private FuncEntry SelectedEntry()
+        {
+            if (spinnerFunc == null)
+            {
+                return null;
+            }
+            int pos = spinnerFunc.SelectedItemPosition;
+            if (pos < 0 || pos >= funcListUi.Count)
+            {
+                return null;
+            }
+            return funcListUi[pos];
+        }
+
+        private void PostRequest(int req)
+        {
+            lock (lockObj)
+            {
+                if (busy || request != ReqNone)
+                {
+                    return;
+                }
+                request = req;
+            }
+        }
+
+        private void StartExecute(FuncEntry entry, string args)
+        {
+            lock (lockObj)
+            {
+                reqEntry = entry;
+                reqArgs = args;
+            }
+            PostRequest(ReqExecute);
+        }
+
+        private void Confirm(string detail, Action onYes)
+        {
+            if (activity == null)
+            {
+                return;
+            }
+            new Android.App.AlertDialog.Builder(activity)
+                .SetTitle(S("confirm_title"))
+                .SetMessage(detail + "\n\n" + S("confirm_message"))
+                .SetPositiveButton(S("button_yes"), (s, e) => { onYes(); })
+                .SetNegativeButton(S("button_no"), (s, e) => { })
+                .Show();
+        }
+
+        private void CopyResults()
+        {
+            if (activity == null)
+            {
+                return;
+            }
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            lock (lockObj)
+            {
+                foreach (string[] line in outLines)
+                {
+                    sb.Append(line[0]);
+                    if (!string.IsNullOrEmpty(line[1]))
+                    {
+                        sb.Append(": ");
+                        sb.Append(line[1]);
+                    }
+                    sb.AppendLine();
+                }
+            }
+            try
+            {
+                Android.Content.ClipboardManager clipboard = activity.GetSystemService(Context.ClipboardService) as Android.Content.ClipboardManager;
+                if (clipboard != null)
+                {
+                    clipboard.PrimaryClip = ClipData.NewPlainText("Workshop", sb.ToString());
+                    Toast.MakeText(activity, S("copy_done"), ToastLength.Short).Show();
+                }
+            }
+            catch (Exception)
+            {
+                // ignored
+            }
+        }
+
+        // ---------------------------------------------------------------- job helpers
+
+        private static bool IsReadOnlyJob(string job, string args)
+        {
+            string name = (job ?? string.Empty).ToUpperInvariant();
+            string argsUpper = (args ?? string.Empty).ToUpperInvariant();
+            if (name.StartsWith("_"))
+            {
+                return true;
+            }
+            string[] hardWriteTokens = { "STEUERN", "SCHREIBEN", "LOESCH", "RESET", "WRITE", "SPERREN", "FREIGEBEN" };
+            foreach (string token in hardWriteTokens)
+            {
+                if (name.Contains(token))
+                {
+                    return false;
+                }
+            }
+            if (name.EndsWith("_LESEN") || name.EndsWith("_READ"))
+            {
+                return true;
+            }
+            string[] writeTokens = { "CODIER", "FLASH", "PROG", "ADAPT", "ANLERN", "SET_", "START", "STOP", "DIAGNOSE_MODE", "ENERGIESPAR" };
+            foreach (string token in writeTokens)
+            {
+                if (name.Contains(token))
+                {
+                    return false;
+                }
+            }
+            if (name.StartsWith("STATUS") || name.StartsWith("IDENT") || name.Contains("LESEN") || name.StartsWith("FS_") || name.StartsWith("IS_") || name.StartsWith("INFO"))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        private static string FormatValue(EdiabasNet.ResultData resultData)
+        {
+            if (resultData == null || resultData.OpData == null)
+            {
+                return string.Empty;
+            }
+            object data = resultData.OpData;
+            byte[] bytes = data as byte[];
+            if (bytes != null)
+            {
+                int len = Math.Min(bytes.Length, 256);
+                string hex = BitConverter.ToString(bytes, 0, len).Replace("-", " ");
+                if (bytes.Length > len)
+                {
+                    hex += " … (" + bytes.Length + " bytes)";
+                }
+                return hex;
+            }
+            if (data is double)
+            {
+                return ((double)data).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture);
+            }
+            if (data is long)
+            {
+                long value = (long)data;
+                return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} (0x{1:X})", value, value);
+            }
+            return data.ToString().Trim();
+        }
+
+        private static bool MatchKeywords(string text, string[] keywords)
+        {
+            if (keywords.Length == 0)
+            {
+                return true;
+            }
+            if (string.IsNullOrEmpty(text))
+            {
+                return false;
+            }
+            string upper = text.ToUpperInvariant();
+            foreach (string keyword in keywords)
+            {
+                if (upper.Contains(keyword))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static string[] SplitKeywords(string keywords)
+        {
+            List<string> list = new List<string>();
+            foreach (string part in (keywords ?? string.Empty).Split(new[] { '|', ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                string trimmed = part.Trim().ToUpperInvariant();
+                if (trimmed.Length > 0)
+                {
+                    list.Add(trimmed);
+                }
+            }
+            return list.ToArray();
+        }
+
+        private static List<Dictionary<string, EdiabasNet.ResultData>> RunJob(EdiabasNet ediabas, string job, string args)
+        {
+            ediabas.ArgString = args ?? string.Empty;
+            ediabas.ArgBinaryStd = null;
+            ediabas.ResultsRequests = string.Empty;
+            ediabas.ExecuteJob(job);
+            return ediabas.ResultSets;
+        }
+
+        private static string GetString(Dictionary<string, EdiabasNet.ResultData> dict, string name)
+        {
+            EdiabasNet.ResultData resultData;
+            if (dict != null && dict.TryGetValue(name, out resultData) && resultData.OpData != null)
+            {
+                return resultData.OpData.ToString();
+            }
+            return string.Empty;
+        }
+
+        private static List<string[]> ReadTable(EdiabasNet ediabas, string tableName)
+        {
+            List<string[]> rows = new List<string[]>();
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "_TABLE", tableName);
+            if (sets == null)
+            {
+                return rows;
+            }
+            for (int i = 1; i < sets.Count; i++)
+            {
+                Dictionary<string, EdiabasNet.ResultData> set = sets[i];
+                string[] row = new string[set.Count];
+                for (int col = 0; col < set.Count; col++)
+                {
+                    row[col] = GetString(set, "COLUMN" + col.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                }
+                rows.Add(row);
+            }
+            return rows;
+        }
+
+        private static List<string> ReadTableNames(EdiabasNet ediabas)
+        {
+            List<string> names = new List<string>();
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "_TABLES", string.Empty);
+            if (sets == null)
+            {
+                return names;
+            }
+            for (int i = 1; i < sets.Count; i++)
+            {
+                string name = GetString(sets[i], "TABLE");
+                if (!string.IsNullOrEmpty(name))
+                {
+                    names.Add(name.ToUpperInvariant());
+                }
+            }
+            return names;
+        }
+
+        private static int ColumnIndex(string[] header, string name)
+        {
+            for (int i = 0; i < header.Length; i++)
+            {
+                if (string.Compare(header[i], name, StringComparison.OrdinalIgnoreCase) == 0)
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        private static string Column(string[] row, int index)
+        {
+            if (index < 0 || index >= row.Length || row[index] == null)
+            {
+                return string.Empty;
+            }
+            return row[index].Trim();
+        }
+
+        private static string JobComment(EdiabasNet ediabas, string job)
+        {
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "_JOBCOMMENTS", job);
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            if (sets != null && sets.Count >= 2)
+            {
+                for (int i = 0; i < 20; i++)
+                {
+                    string comment = GetString(sets[1], "JOBCOMMENT" + i.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                    if (string.IsNullOrEmpty(comment))
+                    {
+                        break;
+                    }
+                    if (sb.Length > 0)
+                    {
+                        sb.Append(' ');
+                    }
+                    sb.Append(comment.Trim());
+                }
+            }
+            return sb.ToString();
+        }
+
+        // ---------------------------------------------------------------- output (worker thread)
+
+        private void ClearOut()
+        {
+            lock (lockObj)
+            {
+                outLines.Clear();
+            }
+        }
+
+        private void AddOut(string text1, string text2)
+        {
+            lock (lockObj)
+            {
+                if (outLines.Count < MaxOutLines)
+                {
+                    outLines.Add(new[] { text1 ?? string.Empty, text2 ?? string.Empty });
+                }
+            }
+        }
+
+        private void SetStatus(string text)
+        {
+            lock (lockObj)
+            {
+                statusText = text;
+            }
+        }
+
+        private void WriteLog(string title)
+        {
+            string dir;
+            bool enabled;
+            List<string[]> lines;
+            string sgbd;
+            lock (lockObj)
+            {
+                dir = logDir;
+                enabled = saveLog;
+                lines = new List<string[]>(outLines);
+                sgbd = loadedVariant;
+            }
+            if (!enabled || string.IsNullOrEmpty(dir))
+            {
+                return;
+            }
+            try
+            {
+                System.IO.Directory.CreateDirectory(dir);
+                string fileName = System.IO.Path.Combine(dir, "Workshop_" + DateTime.Now.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture) + ".txt");
+                System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                sb.AppendLine("==== " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) + " | " + sgbd + " | " + title);
+                foreach (string[] line in lines)
+                {
+                    sb.Append(line[0]);
+                    if (!string.IsNullOrEmpty(line[1]))
+                    {
+                        sb.Append(": ");
+                        sb.Append(line[1]);
+                    }
+                    sb.AppendLine();
+                }
+                System.IO.File.AppendAllText(fileName, sb.ToString());
+                AddOut(S("log_file"), fileName);
+            }
+            catch (Exception ex)
+            {
+                AddOut(S("log_file"), ex.Message);
+            }
+        }
+
+        // ---------------------------------------------------------------- worker
+
+        public void ExecuteJob(EdiabasNet ediabas, ref MultiMap<string, EdiabasNet.ResultData> resultDict, bool firstCall)
+        {
+            if (firstCall)
+            {
+                lock (lockObj)
+                {
+                    loadedSgbd = string.Empty;
+                    loadedVariant = string.Empty;
+                    statusText = string.Empty;
+                    funcList = new List<FuncEntry>();
+                    funcListVersion++;
+                }
+            }
+
+            int req;
+            string fileFilter;
+            string sgbd;
+            string keywords;
+            FuncEntry entry;
+            string args;
+            lock (lockObj)
+            {
+                req = request;
+                fileFilter = reqFileFilter;
+                sgbd = reqSgbd;
+                keywords = reqKeywords;
+                entry = reqEntry;
+                args = reqArgs;
+                if (req != ReqNone)
+                {
+                    busy = true;
+                }
+                request = ReqNone;
+            }
+
+            if (req == ReqNone)
+            {
+                Thread.Sleep(100);
+                return;
+            }
+
+            try
+            {
+                switch (req)
+                {
+                    case ReqListFiles:
+                        ListFiles(ediabas, fileFilter);
+                        break;
+
+                    case ReqLoad:
+                        if (LoadEcu(ediabas, sgbd))
+                        {
+                            Search(ediabas, keywords);
+                        }
+                        break;
+
+                    case ReqSearch:
+                        Search(ediabas, keywords);
+                        break;
+
+                    case ReqInfo:
+                        ShowInfo(ediabas, entry);
+                        break;
+
+                    case ReqExecute:
+                        Execute(ediabas, entry, args);
+                        break;
+
+                    case ReqReadErrors:
+                        ReadErrors(ediabas);
+                        break;
+
+                    case ReqClearErrors:
+                        ClearErrors(ediabas);
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                AddOut(S("status_error"), EdiabasNet.GetExceptionText(ex, false, false));
+                SetStatus(S("status_error"));
+                WriteLog("ERROR");
+            }
+            finally
+            {
+                lock (lockObj)
+                {
+                    busy = false;
+                }
+            }
+        }
+
+        private void ListFiles(EdiabasNet ediabas, string filter)
+        {
+            ClearOut();
+            string path = ediabas.EcuPath;
+            List<string> files = new List<string>();
+            string filterTrim = (filter ?? string.Empty).Trim();
+            if (!string.IsNullOrEmpty(path) && System.IO.Directory.Exists(path))
+            {
+                foreach (string file in System.IO.Directory.GetFiles(path))
+                {
+                    string ext = System.IO.Path.GetExtension(file).ToLowerInvariant();
+                    if (ext != ".prg" && ext != ".grp")
+                    {
+                        continue;
+                    }
+                    string name = System.IO.Path.GetFileName(file);
+                    if (filterTrim.Length > 0 && name.IndexOf(filterTrim, StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        continue;
+                    }
+                    files.Add(name);
+                }
+            }
+            files.Sort(StringComparer.OrdinalIgnoreCase);
+            // group files first, they detect the installed variant automatically
+            files.Sort((a, b) =>
+            {
+                bool aGrp = a.EndsWith(".grp", StringComparison.OrdinalIgnoreCase);
+                bool bGrp = b.EndsWith(".grp", StringComparison.OrdinalIgnoreCase);
+                if (aGrp != bGrp)
+                {
+                    return aGrp ? -1 : 1;
+                }
+                return string.Compare(a, b, StringComparison.OrdinalIgnoreCase);
+            });
+            if (files.Count > 1000)
+            {
+                files.RemoveRange(1000, files.Count - 1000);
+            }
+            lock (lockObj)
+            {
+                fileList = files;
+                fileListVersion++;
+            }
+            AddOut("ECU path", path);
+            AddOut(S("status_files"), files.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            SetStatus(S("status_files") + ": " + files.Count);
+        }
+
+        private bool LoadEcu(EdiabasNet ediabas, string sgbd)
+        {
+            ClearOut();
+            lock (lockObj)
+            {
+                loadedSgbd = string.Empty;
+                loadedVariant = string.Empty;
+                funcList = new List<FuncEntry>();
+                funcListVersion++;
+            }
+
+            EdiabasUtils.ResolveSgbdFile(ediabas, sgbd);
+            string variant = ediabas.SgbdFileName;
+            AddOut("SGBD", sgbd);
+            AddOut("Variant", variant);
+
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "_VERSIONINFO", string.Empty);
+            if (sets != null)
+            {
+                for (int i = 1; i < sets.Count; i++)
+                {
+                    foreach (KeyValuePair<string, EdiabasNet.ResultData> pair in sets[i])
+                    {
+                        AddOut(pair.Key, FormatValue(pair.Value));
+                    }
+                }
+            }
+
+            lock (lockObj)
+            {
+                loadedSgbd = sgbd;
+                loadedVariant = variant;
+            }
+            SetStatus(S("status_loaded") + ": " + variant);
+            return true;
+        }
+
+        private void Search(EdiabasNet ediabas, string keywords)
+        {
+            string[] keys = SplitKeywords(keywords);
+            List<FuncEntry> entries = new List<FuncEntry>();
+            HashSet<string> jobNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            // 1. jobs of the SGBD
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "_JOBS", string.Empty);
+            List<string> jobs = new List<string>();
+            if (sets != null)
+            {
+                for (int i = 1; i < sets.Count; i++)
+                {
+                    string job = GetString(sets[i], "JOBNAME");
+                    if (!string.IsNullOrEmpty(job))
+                    {
+                        jobs.Add(job);
+                        jobNames.Add(job);
+                    }
+                }
+            }
+
+            foreach (string job in jobs)
+            {
+                if (entries.Count >= MaxFuncEntries)
+                {
+                    break;
+                }
+                string comment = JobComment(ediabas, job);
+                if (!MatchKeywords(job, keys) && !MatchKeywords(comment, keys))
+                {
+                    continue;
+                }
+                FuncEntry entry = new FuncEntry();
+                entry.Job = job;
+                entry.Args = string.Empty;
+                entry.Info = comment;
+                entry.Title = string.IsNullOrEmpty(comment) ? job : job + " – " + comment;
+                if (entry.Title.Length > 120)
+                {
+                    entry.Title = entry.Title.Substring(0, 120) + "…";
+                }
+                entries.Add(entry);
+            }
+
+            // 2. SG_FUNKTIONEN table (UDS ECUs: routines, IO control, status)
+            int tableEntries = 0;
+            if (ReadTableNames(ediabas).Contains("SG_FUNKTIONEN"))
+            {
+                List<string[]> rows = ReadTable(ediabas, "SG_FUNKTIONEN");
+                if (rows.Count > 1)
+                {
+                    string[] header = rows[0];
+                    int colArg = ColumnIndex(header, "ARG");
+                    int colId = ColumnIndex(header, "ID");
+                    int colInfo = ColumnIndex(header, "INFO");
+                    int colService = ColumnIndex(header, "SERVICE");
+                    int colArgTab = ColumnIndex(header, "ARG_TABELLE");
+                    int colResTab = ColumnIndex(header, "RES_TABELLE");
+                    for (int r = 1; r < rows.Count && entries.Count < MaxFuncEntries; r++)
+                    {
+                        string[] row = rows[r];
+                        string arg = Column(row, colArg);
+                        string info = Column(row, colInfo);
+                        string id = Column(row, colId);
+                        if (string.IsNullOrEmpty(arg))
+                        {
+                            continue;
+                        }
+                        if (!MatchKeywords(arg, keys) && !MatchKeywords(info, keys))
+                        {
+                            continue;
+                        }
+                        string service = Column(row, colService).ToUpperInvariant();
+                        string argTab = Column(row, colArgTab);
+                        string resTab = Column(row, colResTab);
+                        foreach (string serviceId in service.Split(new[] { ';', ',', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            string job;
+                            string jobArgs;
+                            string tag;
+                            switch (serviceId.Replace("0X", string.Empty))
+                            {
+                                case "31":
+                                    job = "STEUERN_ROUTINE";
+                                    jobArgs = "ARG;" + arg + ";STR";
+                                    tag = "ROUTINE";
+                                    break;
+
+                                case "2F":
+                                    job = "STEUERN_IO";
+                                    jobArgs = "ARG;" + arg;
+                                    tag = "IO";
+                                    break;
+
+                                case "2E":
+                                    job = "STEUERN";
+                                    jobArgs = "ARG;" + arg;
+                                    tag = "WRITE";
+                                    break;
+
+                                case "22":
+                                    job = "STATUS_LESEN";
+                                    jobArgs = "ARG;" + arg;
+                                    tag = "STATUS";
+                                    break;
+
+                                default:
+                                    continue;
+                            }
+                            if (!jobNames.Contains(job))
+                            {
+                                continue;
+                            }
+                            FuncEntry entry = new FuncEntry();
+                            entry.Job = job;
+                            entry.Args = jobArgs;
+                            entry.ArgTable = argTab == "-" ? string.Empty : argTab;
+                            entry.ResTable = resTab == "-" ? string.Empty : resTab;
+                            entry.Info = string.Format("{0} [{1}] {2}", arg, id, info).Trim();
+                            entry.Title = "[" + tag + "] " + arg + (string.IsNullOrEmpty(info) ? string.Empty : " – " + info);
+                            if (entry.Title.Length > 120)
+                            {
+                                entry.Title = entry.Title.Substring(0, 120) + "…";
+                            }
+                            entries.Add(entry);
+                            tableEntries++;
+                        }
+                    }
+                }
+            }
+
+            lock (lockObj)
+            {
+                funcList = entries;
+                funcListVersion++;
+            }
+            AddOut(S("status_found"), string.Format("{0} (jobs: {1}, SG_FUNKTIONEN: {2})", entries.Count, entries.Count - tableEntries, tableEntries));
+            SetStatus(S("status_found") + ": " + entries.Count);
+        }
+
+        private void ShowInfo(EdiabasNet ediabas, FuncEntry entry)
+        {
+            if (entry == null)
+            {
+                return;
+            }
+            ClearOut();
+            AddOut("JOB", entry.Job);
+            if (!string.IsNullOrEmpty(entry.Args))
+            {
+                AddOut("ARGS", entry.Args);
+            }
+            if (!string.IsNullOrEmpty(entry.Info))
+            {
+                AddOut("INFO", entry.Info);
+            }
+            AddOut("JOBCOMMENT", JobComment(ediabas, entry.Job));
+
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "_ARGUMENTS", entry.Job);
+            if (sets != null)
+            {
+                for (int i = 1; i < sets.Count; i++)
+                {
+                    string comment = GetString(sets[i], "ARGCOMMENT0");
+                    AddOut("ARG " + GetString(sets[i], "ARG") + " (" + GetString(sets[i], "ARGTYPE") + ")", comment);
+                }
+            }
+
+            sets = RunJob(ediabas, "_RESULTS", entry.Job);
+            if (sets != null)
+            {
+                for (int i = 1; i < sets.Count; i++)
+                {
+                    string comment = GetString(sets[i], "RESULTCOMMENT0");
+                    AddOut("RESULT " + GetString(sets[i], "RESULT") + " (" + GetString(sets[i], "RESULTTYPE") + ")", comment);
+                }
+            }
+
+            if (!string.IsNullOrEmpty(entry.ArgTable))
+            {
+                AddOut("ARG_TABELLE", entry.ArgTable);
+                ShowTable(ediabas, entry.ArgTable);
+            }
+            if (!string.IsNullOrEmpty(entry.ResTable))
+            {
+                AddOut("RES_TABELLE", entry.ResTable);
+                ShowTable(ediabas, entry.ResTable);
+            }
+            SetStatus(S("status_loaded") + ": " + entry.Job);
+        }
+
+        private void ShowTable(EdiabasNet ediabas, string tableName)
+        {
+            List<string[]> rows = ReadTable(ediabas, tableName);
+            if (rows.Count < 1)
+            {
+                return;
+            }
+            string[] header = rows[0];
+            for (int r = 1; r < rows.Count && r < 60; r++)
+            {
+                System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                for (int c = 0; c < rows[r].Length; c++)
+                {
+                    string value = Column(rows[r], c);
+                    if (string.IsNullOrEmpty(value) || value == "-")
+                    {
+                        continue;
+                    }
+                    if (sb.Length > 0)
+                    {
+                        sb.Append(" | ");
+                    }
+                    sb.Append(c < header.Length ? header[c] : "C" + c);
+                    sb.Append('=');
+                    sb.Append(value);
+                }
+                AddOut("  " + tableName + " #" + r, sb.ToString());
+            }
+        }
+
+        private void Execute(EdiabasNet ediabas, FuncEntry entry, string args)
+        {
+            if (entry == null)
+            {
+                return;
+            }
+            ClearOut();
+            AddOut("JOB", entry.Job);
+            AddOut("ARGS", args);
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, entry.Job, args);
+            string jobStatus = string.Empty;
+            if (sets != null)
+            {
+                for (int i = 1; i < sets.Count; i++)
+                {
+                    if (sets.Count > 2)
+                    {
+                        AddOut("---- SET " + i, string.Empty);
+                    }
+                    foreach (KeyValuePair<string, EdiabasNet.ResultData> pair in sets[i])
+                    {
+                        string value = FormatValue(pair.Value);
+                        if (string.Compare(pair.Key, "JOB_STATUS", StringComparison.OrdinalIgnoreCase) == 0)
+                        {
+                            jobStatus = value;
+                        }
+                        AddOut(pair.Key, value);
+                    }
+                }
+            }
+            SetStatus(S("status_done") + ": " + entry.Job + (string.IsNullOrEmpty(jobStatus) ? string.Empty : " → " + jobStatus));
+            WriteLog(entry.Job + " " + args);
+        }
+
+        private void ReadErrors(EdiabasNet ediabas)
+        {
+            ClearOut();
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "FS_LESEN", string.Empty);
+            int count = 0;
+            if (sets != null)
+            {
+                for (int i = 1; i < sets.Count; i++)
+                {
+                    string code = GetString(sets[i], "F_ORT_NR");
+                    string text = GetString(sets[i], "F_ORT_TEXT");
+                    if (string.IsNullOrEmpty(code) && string.IsNullOrEmpty(text))
+                    {
+                        string status = GetString(sets[i], "JOB_STATUS");
+                        if (!string.IsNullOrEmpty(status))
+                        {
+                            AddOut("JOB_STATUS", status);
+                        }
+                        continue;
+                    }
+                    long codeValue;
+                    if (long.TryParse(code, out codeValue))
+                    {
+                        code = string.Format(System.Globalization.CultureInfo.InvariantCulture, "0x{0:X}", codeValue);
+                    }
+                    AddOut(code, text);
+                    count++;
+                }
+            }
+            AddOut("Count", count.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            SetStatus(S("button_read_errors") + ": " + count);
+            WriteLog("FS_LESEN");
+        }
+
+        private void ClearErrors(EdiabasNet ediabas)
+        {
+            ClearOut();
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "FS_LOESCHEN", string.Empty);
+            string jobStatus = string.Empty;
+            if (sets != null && sets.Count >= 2)
+            {
+                jobStatus = GetString(sets[sets.Count - 1], "JOB_STATUS");
+            }
+            AddOut("FS_LOESCHEN", jobStatus);
+            SetStatus(S("button_clear_errors") + ": " + jobStatus);
+            WriteLog("FS_LOESCHEN");
+        }
+    }
+      ]]>
+    </code>
+  </page>
+</fragment>
