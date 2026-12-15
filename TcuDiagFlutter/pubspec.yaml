@@ -1,0 +1,22 @@
+name: tcu_diag
+description: Transmission control unit (TCU / EGS) diagnostics over ENET (HSFZ) or ISO 13400 DoIP using UDS (ISO 14229).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+  flutter: '>=3.35.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
