@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'state/dashboard_controller.dart';
 import 'state/diag_controller.dart';
+import 'state/flash_controller.dart';
 import 'state/settings_controller.dart';
 import 'transport/frame_logger.dart';
 import 'ui/home_shell.dart';
@@ -34,6 +35,14 @@ class TcuDiagApp extends StatelessWidget {
         ChangeNotifierProvider(
           lazy: false,
           create: (ctx) => DashboardController(
+            diag: ctx.read<DiagController>(),
+            settings: ctx.read<SettingsController>(),
+          ),
+        ),
+        ChangeNotifierProvider(
+          lazy: false,
+          create: (ctx) => FlashController(
+            prefs: prefs,
             diag: ctx.read<DiagController>(),
             settings: ctx.read<SettingsController>(),
           ),

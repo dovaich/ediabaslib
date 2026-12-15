@@ -55,3 +55,53 @@ flutter run
 
 With the simulator, enter the computer's IP on the dashboard. Its demo key is
 `seed XOR A5` (use manual entry).
+
+## Automatic flash (Flash tab)
+
+1. **Scan ECU & Auto-Select Files** (also runs automatically after connect)
+   reads VIN `F190` and SVK_IST `F101`. If `F101` isn't available, it falls back
+   to `F189`/`F191`, but those can't give an exact match, so flashing stays locked.
+2. The repository folder (chosen once, stored in SharedPreferences) is scanned
+   recursively for `.bin`, `.swfl`, `.swe` and PSdZ-style `*.bin_NNN_NNN_NNN`.
+
+```
+EGS_Files/
+  original/swfl_00003c4d_005_012_002.bin          exact backup, version required
+  original/swfl_00003c4d_005_012_002.bin.crc32    optional reference CRC32 (8 hex)
+  patched/hwel_00001a2b_swfl_00003c4d_005_012_002.bin
+  patched/hwel_00001a2b_swfl_00003c4d_005_012_002.bin.flash.json
+```
+
+* Kind comes from folder/name tokens: `patched|patch|service|mod` or `original|orig|stock|backup`.
+* `swfl_<id>` must equal the ECU's primary SWFL. A `hwel_`/`btld_` in the name must equal the ECU's.
+  Originals must carry the exact version.
+* Integrity: not empty, not blank, CRC32 equal to `.crc32`/`.sfv` if present,
+  optional `headerMagic` from the descriptor.
+* Exactly one candidate per kind. Otherwise the result is "ambiguous" and flashing is locked.
+
+### Memory map (`<file>.flash.json` or the Flash profile)
+
+The flash addresses are not in the file, so each file needs a descriptor.
+Without one, flashing is locked.
+
+```json
+{
+  "segments": [{"address": "0x00080000", "fileOffset": 0, "length": 0}],
+  "dataFormatIdentifier": "0x00",
+  "securityLevel": "0x11",
+  "eraseRoutine": "0xFF00",
+  "checkMemoryRoutine": "0x0202",
+  "checkMemoryOption": "",
+  "dependencyRoutine": "0xFF01",
+  "fingerprintDid": "0xF15A",
+  "fingerprintData": "",
+  "headerMagic": "",
+  "headerOffset": 0,
+  "disableDtcAndComm": true
+}
+```
+
+Sequence: `10 03 → 85 02 → 28 03 01 → 10 02 → 27 → [2E fingerprint] →
+31 01 FF00 erase → 34 → 36… → 37 → 31 01 0202 → 31 01 FF01`. In 2-step mode, it then does
+`11 01`, waits 10 s, flashes the original the same way, and ends with `11 02`.
+Battery is checked (≥ 12.3 V via `F442`) before every step.

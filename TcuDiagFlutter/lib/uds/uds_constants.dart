@@ -8,8 +8,13 @@ class Sid {
   static const int readDataByIdentifier = 0x22;
   static const int securityAccess = 0x27;
   static const int writeDataByIdentifier = 0x2E;
+  static const int communicationControl = 0x28;
   static const int routineControl = 0x31;
+  static const int requestDownload = 0x34;
+  static const int transferData = 0x36;
+  static const int requestTransferExit = 0x37;
   static const int testerPresent = 0x3E;
+  static const int controlDtcSetting = 0x85;
   static const int negativeResponse = 0x7F;
 
   static const int positiveOffset = 0x40;

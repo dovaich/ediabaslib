@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../state/diag_controller.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/flash_screen.dart';
 import 'screens/log_screen.dart';
 import 'screens/maintenance_screen.dart';
 import 'screens/settings_screen.dart';
@@ -20,7 +21,7 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
-  static const _titles = ['Dashboard', 'Maintenance', 'UDS Terminal', 'Frame Log', 'Settings'];
+  static const _titles = ['Dashboard', 'Maintenance', 'Flash', 'UDS Terminal', 'Frame Log', 'Settings'];
 
   @override
   void initState() {
@@ -43,6 +44,7 @@ class _HomeShellState extends State<HomeShell> {
         children: const [
           DashboardScreen(),
           MaintenanceScreen(),
+          FlashScreen(),
           TerminalScreen(),
           LogScreen(),
           SettingsScreen(),
@@ -54,6 +56,7 @@ class _HomeShellState extends State<HomeShell> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.speed), label: 'Dashboard'),
           NavigationDestination(icon: Icon(Icons.build_outlined), label: 'Routines'),
+          NavigationDestination(icon: Icon(Icons.system_update_alt), label: 'Flash'),
           NavigationDestination(icon: Icon(Icons.terminal), label: 'Terminal'),
           NavigationDestination(icon: Icon(Icons.list_alt), label: 'Log'),
           NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Settings'),

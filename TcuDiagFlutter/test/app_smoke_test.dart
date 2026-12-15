@@ -16,7 +16,7 @@ void main() {
     expect(find.text('Connect'), findsOneWidget);
     expect(find.text('ATF temp'), findsOneWidget);
 
-    for (final tab in ['Routines', 'Terminal', 'Log', 'Settings', 'Dashboard']) {
+    for (final tab in ['Routines', 'Flash', 'Terminal', 'Log', 'Settings', 'Dashboard']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -26,5 +26,14 @@ void main() {
     expect(find.text('Reset Transmission Adaptations'), findsOneWidget);
     expect(find.text('Read TCU Status'), findsOneWidget);
     expect(find.text('Initialize TCU Parameters'), findsOneWidget);
+
+    await tester.tap(find.text('Flash').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Scan ECU & Auto-Select Files'), findsOneWidget);
+    expect(find.text('Not connected to the vehicle'), findsOneWidget);
+    expect(find.text('No firmware repository folder selected'), findsOneWidget);
+    final start = tester.widget<ButtonStyleButton>(
+        find.ancestor(of: find.text('Start Automatic Flash'), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)));
+    expect(start.onPressed, isNull);
   });
 }

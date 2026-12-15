@@ -291,6 +291,65 @@ class UdsClient {
   }
 
   // ---------------------------------------------------------------------
+  // Programming services (0x28, 0x85, 0x34, 0x36, 0x37)
+  // ---------------------------------------------------------------------
+
+  /// 0x28 CommunicationControl, e.g. (0x03, 0x01) = disable Rx/Tx of
+  /// normal communication messages.
+  Future<UdsResponse> communicationControl(int controlType, int communicationType) =>
+      requestPositive([Sid.communicationControl, controlType, communicationType]);
+
+  /// 0x85 ControlDTCSetting: 0x01 on, 0x02 off.
+  Future<UdsResponse> controlDtcSetting(int type) =>
+      requestPositive([Sid.controlDtcSetting, type]);
+
+  /// 0x34 RequestDownload. Returns maxNumberOfBlockLength, i.e. the largest
+  /// complete 0x36 request (SID + counter + data) the ECU accepts.
+  Future<int> requestDownload({
+    required int dataFormatIdentifier,
+    required int addressBytes,
+    required int sizeBytes,
+    required int address,
+    required int size,
+  }) async {
+    final rsp = await requestPositive([
+      Sid.requestDownload,
+      dataFormatIdentifier,
+      ((sizeBytes & 0x0F) << 4) | (addressBytes & 0x0F),
+      ...bigEndian(address, addressBytes),
+      ...bigEndian(size, sizeBytes),
+    ]);
+    final d = rsp.data;
+    if (d.isEmpty) throw UdsException('Empty RequestDownload response', response: rsp);
+    final n = d[0] >> 4;
+    if (n == 0 || d.length < 1 + n) {
+      throw UdsException('Invalid lengthFormatIdentifier', response: rsp);
+    }
+    var max = 0;
+    for (var i = 0; i < n; i++) {
+      max = (max << 8) | d[1 + i];
+    }
+    if (max < 3) throw UdsException('maxNumberOfBlockLength $max too small', response: rsp);
+    return max;
+  }
+
+  /// 0x36 TransferData with blockSequenceCounter [counter] (wraps at 0xFF).
+  Future<UdsResponse> transferData(int counter, List<int> block) async {
+    final rsp = await requestPositive([Sid.transferData, counter & 0xFF, ...block]);
+    if (rsp.data.isEmpty || rsp.data[0] != (counter & 0xFF)) {
+      throw UdsException('TransferData block counter mismatch', response: rsp);
+    }
+    return rsp;
+  }
+
+  /// 0x37 RequestTransferExit.
+  Future<UdsResponse> requestTransferExit([List<int> parameter = const []]) =>
+      requestPositive([Sid.requestTransferExit, ...parameter]);
+
+  static List<int> bigEndian(int value, int bytes) =>
+      [for (var i = bytes - 1; i >= 0; i--) (value >> (8 * i)) & 0xFF];
+
+  // ---------------------------------------------------------------------
   // 0x19 ReadDTCInformation (used by "Read TCU status")
   // ---------------------------------------------------------------------
 

@@ -171,6 +171,11 @@ class DiagController extends ChangeNotifier {
           RoutineControlType type, int rid, List<int> option) =>
       _track(() => _requireClient().routineControl(type, rid, option));
 
+  /// Runs [fn] with the UDS client while the controller reports busy, so
+  /// dashboard polling pauses (used by the flash engine).
+  Future<T> runExclusive<T>(Future<T> Function(UdsClient client) fn) =>
+      _track(() => fn(_requireClient()));
+
   Future<UdsResponse> sendRaw(List<int> request) =>
       _track(() => _requireClient().request(request));
 
