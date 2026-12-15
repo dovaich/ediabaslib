@@ -25,7 +25,7 @@
       <string name="button_copy">Copy</string>
       <string name="check_log">Save log</string>
       <string name="preset_custom">Custom search</string>
-      <string name="preset_ews">EWS / immobilizer / ISN</string>
+      <string name="preset_ews">EWS / immobilizer</string>
       <string name="preset_adapt">Adaptations</string>
       <string name="preset_reset">Reset / delete</string>
       <string name="preset_coding">Coding / VIN / vehicle order</string>
@@ -61,7 +61,7 @@
       <string name="button_copy">Kopieren</string>
       <string name="check_log">Log speichern</string>
       <string name="preset_custom">Eigene Suche</string>
-      <string name="preset_ews">EWS / Wegfahrsperre / ISN</string>
+      <string name="preset_ews">EWS / Wegfahrsperre</string>
       <string name="preset_adapt">Adaptionen</string>
       <string name="preset_reset">Reset / Löschen</string>
       <string name="preset_coding">Codierung / FGNR / FA</string>
@@ -97,7 +97,7 @@
       <string name="button_copy">نسخ</string>
       <string name="check_log">حفظ لوج</string>
       <string name="preset_custom">بحث مخصص</string>
-      <string name="preset_ews">EWS / إيموبلايزر / ISN</string>
+      <string name="preset_ews">EWS / إيموبلايزر</string>
       <string name="preset_adapt">Adaptations</string>
       <string name="preset_reset">Reset / مسح</string>
       <string name="preset_coding">كودينج / VIN / FA</string>
@@ -151,7 +151,7 @@
 
         private static readonly string[] PresetKeywords =
         {
-            "EWS|ISN|DIEBSTAHL|WEGFAHR|IMMOBIL|SECRET|SK_",
+            "EWS|DIEBSTAHL|WEGFAHR|IMMOBIL",
             "ADAPT|ANLERN|LERNWERT|EINLERN",
             "RESET|LOESCH|RUECKSETZ|ZURUECKSETZ|CLEAR",
             "CODIER|CODING|CPS|CAF|FGNR|FG_NR|VIN|FA_|ZCS|VO_",

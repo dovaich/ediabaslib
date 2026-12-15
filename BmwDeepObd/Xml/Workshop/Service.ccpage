@@ -34,6 +34,8 @@
       <string name="fn_height">Ride height calibration</string>
       <string name="btn_read">Read errors</string>
       <string name="btn_clear">Clear errors</string>
+      <string name="btn_info">Module info</string>
+      <string name="st_info">Module info (part numbers / software)</string>
       <string name="btn_copy">Copy results</string>
       <string name="btn_choose">Choose file manually</string>
       <string name="btn_execute">Execute selected</string>
@@ -89,6 +91,8 @@
       <string name="fn_height">معايرة ارتفاع العربية</string>
       <string name="btn_read">قراءة الأعطال</string>
       <string name="btn_clear">مسح الأعطال</string>
+      <string name="btn_info">معلومات الوحدة</string>
+      <string name="st_info">معلومات الوحدة (أرقام القطع والسوفت وير)</string>
       <string name="btn_copy">نسخ النتايج</string>
       <string name="btn_choose">اختيار الملف يدوي</string>
       <string name="btn_execute">نفّذ المختار</string>
@@ -174,7 +178,9 @@
         }
 
         private const string ResetWords = "RESET|LOESCH|RUECKSETZ|ZURUECK|CLEAR|INIT";
-        private const string EwsKeys = "EWS|ISN|DIEBSTAHL|WEGFAHR|IMMOBIL|SECRET";
+        private const string EwsKeys = "EWS|DIEBSTAHL|WEGFAHR|IMMOBIL";
+        // secret key / ISN / key data functions are intentionally not offered
+        private const string ExcludeKeys = "ISN|SECRET|SK_|_SK|SCHLUESSEL|SCHLÜSSEL|KEY|TRANSPONDER";
         private const string AdaptKeys = "ADAP|LERNWERT|ANLERN|EINLERN";
         private const string BatteryKeys = "BATTERIE|BATT|IBS|ENERGIE";
 
@@ -241,6 +247,7 @@
         private const int ReqExecute = 5;
         private const int ReqListFiles = 6;
         private const int ReqLoadFile = 7;
+        private const int ReqInfo = 8;
 
         private const int ChoiceNone = 0;
         private const int ChoiceFunc = 1;
@@ -273,6 +280,7 @@
         private TextView textStatus;
         private Button buttonRead;
         private Button buttonClear;
+        private Button buttonInfo;
         private Button[] funcButtons;
         private LinearLayout choiceLayout;
         private Spinner spinnerChoice;
@@ -359,6 +367,9 @@
             buttonClear = NewButton("btn_clear");
             buttonClear.Click += delegate { Confirm("FS_LOESCHEN", delegate { PostRequest(ReqClear); }); };
             rowErrors.AddView(buttonClear, Half());
+            buttonInfo = NewButton("btn_info");
+            buttonInfo.Click += delegate { PostRequest(ReqInfo); };
+            rowErrors.AddView(buttonInfo, Half());
             controls.AddView(rowErrors, full);
 
             funcButtons = new Button[MaxFuncButtons];
@@ -445,6 +456,7 @@
             textStatus = null;
             buttonRead = null;
             buttonClear = null;
+            buttonInfo = null;
             funcButtons = null;
             choiceLayout = null;
             spinnerChoice = null;
@@ -519,6 +531,7 @@
             spinnerModule.Enabled = !isBusy;
             buttonRead.Enabled = idle && ecuFound;
             buttonClear.Enabled = idle && ecuFound;
+            buttonInfo.Enabled = idle && ecuFound;
             foreach (Button button in funcButtons)
             {
                 button.Enabled = idle && ecuFound;
@@ -867,6 +880,10 @@
                         ClearErrors(ediabas);
                         break;
 
+                    case ReqInfo:
+                        ReadModuleInfo(ediabas);
+                        break;
+
                     case ReqFind:
                         if (func >= 0 && func < Modules[module].Funcs.Length)
                         {
@@ -1158,6 +1175,63 @@
             WriteLog("FS_LOESCHEN");
         }
 
+        // Identification and software versions of the module (read only).
+        // Useful to compare a replacement module with the original one.
+        private void ReadModuleInfo(EdiabasNet ediabas)
+        {
+            ClearOut();
+            string variant;
+            lock (lockObj)
+            {
+                variant = ecuVariant;
+            }
+            AddOut("SGBD", variant);
+            string[] infoJobs = { "IDENT", "SVK_LESEN", "AIF_LESEN", "ZIF_LESEN", "HW_REF_LESEN", "FLASH_PROGRAMMIER_STATUS_LESEN" };
+            HashSet<string> jobNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            List<Dictionary<string, EdiabasNet.ResultData>> sets = RunJob(ediabas, "_JOBS", string.Empty);
+            if (sets != null)
+            {
+                for (int i = 1; i < sets.Count; i++)
+                {
+                    jobNames.Add(GetString(sets[i], "JOBNAME"));
+                }
+            }
+            string[] excludeKeys = SplitKeywords(ExcludeKeys);
+            foreach (string job in infoJobs)
+            {
+                if (!jobNames.Contains(job))
+                {
+                    continue;
+                }
+                AddOut("---- " + job, string.Empty);
+                try
+                {
+                    List<Dictionary<string, EdiabasNet.ResultData>> results = RunJob(ediabas, job, string.Empty);
+                    if (results == null)
+                    {
+                        continue;
+                    }
+                    for (int i = 1; i < results.Count; i++)
+                    {
+                        foreach (KeyValuePair<string, EdiabasNet.ResultData> pair in results[i])
+                        {
+                            if (MatchKeywords(pair.Key, excludeKeys))
+                            {
+                                continue;
+                            }
+                            AddOut(pair.Key, FormatValue(pair.Value));
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    AddOut(job, EdiabasNet.GetExceptionText(ex, false, false));
+                }
+            }
+            SetStatus(S("st_info") + ": " + variant);
+            WriteLog("INFO");
+        }
+
         private string ArgumentHelp(EdiabasNet ediabas, string job, out int count)
         {
             count = 0;
@@ -1234,6 +1308,7 @@
             }
             string[] keys = SplitKeywords(funcDef.Keys);
             string[] preferKeys = SplitKeywords(funcDef.Prefer);
+            string[] excludeKeys = SplitKeywords(ExcludeKeys);
             List<FuncEntry> entries = new List<FuncEntry>();
             HashSet<string> jobNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -1260,7 +1335,7 @@
                 }
                 string comment = JobComment(ediabas, job);
                 string text = job + " " + comment;
-                if (!MatchKeywords(text, keys))
+                if (!MatchKeywords(text, keys) || MatchKeywords(text, excludeKeys))
                 {
                     continue;
                 }
@@ -1296,7 +1371,7 @@
                             continue;
                         }
                         string text = arg + " " + info;
-                        if (!MatchKeywords(text, keys))
+                        if (!MatchKeywords(text, keys) || MatchKeywords(text, excludeKeys))
                         {
                             continue;
                         }
